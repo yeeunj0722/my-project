@@ -63,7 +63,7 @@ describe('viewPlan', () => {
     const left = removeSubject(removeSubject(data, '운영체제'), '교양')
     expect(viewPlan(left.plan!, left.subjects, D1).days.at(-1)?.date).toBe(D3)
     const none = removeSubject(left, '네트워크')
-    expect(viewPlan(none.plan!, none.subjects, D1)).toEqual({ days: [], extra: [] })
+    expect(none.plan).toBeNull()
   })
 
   it('시험 당일의 할 일은 시험 당일로 쓴다', () => {

@@ -348,10 +348,9 @@ API 키는 서버 함수에만 있고 브라우저로 나가지 않는다.
 | `components/plan/plan-screen.tsx` | 화면 2. 데일리 플랜과 AI 결과 표시 | 있음 |
 | `components/plan/today-screen.tsx` | 화면 3. 오늘 할 일 | 있음 |
 | `lib/dates.ts` | 남은 일수 계산. 새벽 5시 기준(CM-1)을 더한다 | 있음 |
-| `lib/mock-data.ts` | 화면 초안용 예시 값. 실제 계산과 저장을 붙이면 뺀다 | 있음 |
-| `lib/planner.ts` | 플랜 계산(5장). 화면과 상관없이 따로 확인할 수 있게 나눈다 | 만들 것 |
-| `lib/storage.ts` | localStorage 저장과 불러오기(7장) | 만들 것 |
-| `lib/messages.ts` | 안내 문구 모음 | 만들 것 |
+| `lib/planner.ts` | 플랜 계산(5장). 화면과 상관없이 따로 확인할 수 있게 나눈다 | 있음 |
+| `lib/storage.ts` | localStorage 저장과 불러오기(7장) | 있음 |
+| `lib/messages.ts` | 안내 문구 모음 | 있음 |
 | `app/api/tasks/route.ts` | Gemini를 부르는 서버 함수(6장) | 만들 것 |
 
 ### 9.3 무료 티어 조건
