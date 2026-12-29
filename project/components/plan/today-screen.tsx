@@ -1,17 +1,21 @@
 'use client'
 
 import { Check } from 'lucide-react'
-import { overdueCount, TODAY_LABEL, todayTasks } from '@/lib/mock-data'
+import { dateLabel } from '@/lib/dates'
+import { messages } from '@/lib/messages'
+import { overdueCount, todayTasks } from '@/lib/mock-data'
 import { cn } from '@/lib/utils'
 import { ActionButton } from './action-button'
+import { BoltIcon } from './bolt-icon'
 
 type TodayScreenProps = {
+  today: string
   checkedIds: string[]
   onToggle: (id: string) => void
   onReplan: () => void
 }
 
-export function TodayScreen({ checkedIds, onToggle, onReplan }: TodayScreenProps) {
+export function TodayScreen({ today, checkedIds, onToggle, onReplan }: TodayScreenProps) {
   const doneHours = todayTasks.filter((t) => checkedIds.includes(t.id)).reduce((sum, t) => sum + t.hours, 0)
   const totalHours = todayTasks.reduce((sum, t) => sum + t.hours, 0)
 
@@ -20,7 +24,7 @@ export function TodayScreen({ checkedIds, onToggle, onReplan }: TodayScreenProps
       <header className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold tracking-tight">오늘 할 일</h1>
-          <p className="text-sm text-muted-foreground">{TODAY_LABEL}</p>
+          <p className="text-sm text-muted-foreground">{dateLabel(today)}</p>
         </div>
         <p className="shrink-0 text-3xl font-bold tabular-nums" aria-live="polite">
           <span className="sr-only">완료한 시간 </span>
@@ -65,8 +69,11 @@ export function TodayScreen({ checkedIds, onToggle, onReplan }: TodayScreenProps
       <p className="text-base text-muted-foreground">{`밀린 일 ${overdueCount}개`}</p>
 
       <div className="flex flex-col gap-3">
-        <ActionButton onClick={onReplan}>다시 짜기</ActionButton>
-        <p className="text-center text-sm text-muted-foreground">늦은 밤이라면 내일 아침에 다시 짜는 게 좋아요</p>
+        <ActionButton onClick={onReplan}>
+          <BoltIcon className="size-5" />
+          다시 짜기
+        </ActionButton>
+        <p className="text-center text-sm text-muted-foreground">{messages.today.lateNight}</p>
       </div>
     </div>
   )

@@ -1,6 +1,6 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Noto_Sans_KR } from 'next/font/google'
+import { APP_NAME } from '@/lib/messages'
 import './globals.css'
 
 const notoSansKr = Noto_Sans_KR({
@@ -10,7 +10,7 @@ const notoSansKr = Noto_Sans_KR({
 })
 
 export const metadata: Metadata = {
-  title: '벼락치기 플랜',
+  title: APP_NAME,
   description: '시험까지 남은 날, 무엇부터 공부할지 우선순위대로 보여주는 데일리 플랜',
   generator: 'v0.app',
   icons: {
@@ -43,10 +43,7 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
       </head>
-      <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   )
 }

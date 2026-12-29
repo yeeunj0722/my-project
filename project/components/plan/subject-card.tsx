@@ -2,11 +2,15 @@
 
 import { useId } from 'react'
 import { daysLeftLabel } from '@/lib/dates'
-import { SCOPE_MAX_LENGTH, TODAY, type Subject } from '@/lib/mock-data'
+import { messages } from '@/lib/messages'
+import { autoGoalHours } from '@/lib/planner'
+import type { Subject } from '@/lib/types'
+import { SCOPE_MAX_LENGTH } from '@/lib/validation'
 import { RatingPicker } from './rating-picker'
 
 type SubjectCardProps = {
   index: number
+  today: string
   subject: Subject
   onChange: (patch: Partial<Subject>) => void
   onDelete: () => void
@@ -15,10 +19,10 @@ type SubjectCardProps = {
 const fieldClass =
   'w-full rounded-lg border border-border bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground'
 
-export function SubjectCard({ index, subject, onChange, onDelete }: SubjectCardProps) {
+export function SubjectCard({ index, today, subject, onChange, onDelete }: SubjectCardProps) {
   const id = useId()
   const cardTitle = `과목 ${index + 1}`
-  const daysLeft = daysLeftLabel(subject.examDate, TODAY)
+  const daysLeft = daysLeftLabel(subject.examDate, today)
 
   return (
     <section aria-labelledby={`${id}-title`} className="flex flex-col gap-5 rounded-lg border border-border p-4">
@@ -61,11 +65,13 @@ export function SubjectCard({ index, subject, onChange, onDelete }: SubjectCardP
           value={subject.weakness}
           onChange={(weakness) => onChange({ weakness })}
         />
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {'공부 시간 '}
-          <strong className="font-bold text-foreground">{`${subject.weakness * 2}시간`}</strong>
-          {'으로 계산해요'}
-        </p>
+        {subject.weakness !== null && (
+          <p className="text-sm text-muted-foreground" aria-live="polite">
+            {'공부 시간 '}
+            <strong className="font-bold text-foreground">{`${autoGoalHours(subject.weakness)}시간`}</strong>
+            {'으로 계산해요'}
+          </p>
+        )}
       </div>
 
       <div className="flex flex-col gap-2">
@@ -107,7 +113,7 @@ export function SubjectCard({ index, subject, onChange, onDelete }: SubjectCardP
           className={`${fieldClass} resize-none py-3 leading-relaxed`}
         />
         <p id={`${id}-scope-note`} className="text-sm leading-relaxed text-muted-foreground">
-          적은 내용은 구글 AI로 보내져요. 이름이나 학번은 적지 마세요.
+          {messages.subjects.scopePrivacy}
         </p>
       </div>
     </section>

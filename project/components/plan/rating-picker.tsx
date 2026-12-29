@@ -5,7 +5,7 @@ import { useId } from 'react'
 type RatingPickerProps = {
   label: string
   hint: string
-  value: number
+  value: number | null
   onChange: (value: number) => void
   groupLabel: string
 }

@@ -9,7 +9,7 @@ export function ActionButton({ variant = 'primary', className, type = 'button', 
     <button
       type={type}
       className={cn(
-        'flex min-h-13 w-full items-center justify-center rounded-lg px-4 text-base font-bold transition-colors',
+        'flex min-h-13 w-full items-center justify-center gap-2 rounded-lg px-4 text-base font-bold transition-colors',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
         variant === 'primary'
           ? 'bg-highlight text-highlight-foreground active:brightness-95'

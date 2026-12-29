@@ -1,6 +1,7 @@
 'use client'
 
 import { extraTimeItems, planDays, type PlanDay, type PlanTask } from '@/lib/mock-data'
+import { messages } from '@/lib/messages'
 import { cn } from '@/lib/utils'
 import { ActionButton } from './action-button'
 
@@ -19,7 +20,7 @@ export function PlanScreen({ isSplit, onSplit }: PlanScreenProps) {
           <div className="flex flex-col gap-1 rounded-lg bg-muted px-4 py-3">
             <p className="text-base font-bold">할 일을 모두 나눴어요</p>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              AI가 나눈 할 일이라 실제 범위와 다를 수 있어요
+              {messages.ai.disclaimer}
             </p>
           </div>
         ) : (

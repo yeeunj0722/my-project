@@ -1,12 +1,3 @@
-export type Subject = {
-  id: string
-  name: string
-  importance: number
-  weakness: number
-  examDate: string
-  scope: string
-}
-
 export type PlanTask = {
   id: string
   rank: number
@@ -30,40 +21,6 @@ export type TodayTask = {
   hours: number
   detail: string
 }
-
-export const TODAY = '2027-01-02'
-export const TODAY_LABEL = '1월 2일(토)'
-
-export const SCOPE_MAX_LENGTH = 300
-
-export const initialDailyHours = 5
-
-export const initialSubjects: Subject[] = [
-  {
-    id: 'os',
-    name: '운영체제',
-    importance: 5,
-    weakness: 4,
-    examDate: '2027-01-05',
-    scope: '5장 스케줄링, 6장 동기화',
-  },
-  {
-    id: 'network',
-    name: '네트워크',
-    importance: 4,
-    weakness: 3,
-    examDate: '2027-01-04',
-    scope: '3장 전송 계층, 4장 네트워크 계층',
-  },
-  {
-    id: 'liberal',
-    name: '교양',
-    importance: 2,
-    weakness: 2,
-    examDate: '2027-01-05',
-    scope: '',
-  },
-]
 
 const networkSubtasks = [
   '3장 TCP 연결 과정 정리',
