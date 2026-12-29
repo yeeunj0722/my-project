@@ -1,0 +1,19 @@
+# Windows download metadata
+*:Zone.Identifier
+
+# Original archive (extracted into project/)
+/project.zip
+
+# Dependencies / build output
+node_modules/
+.next/
+
+# Environment and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# OS / logs
+.DS_Store
+*.log
