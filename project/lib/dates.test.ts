@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  addDays, dateLabel, daysLeftLabel, daysUntil, minutesIntoDay, relativeDateLabel, todayOf,
+  addDays, dateLabel, daysLeftLabel, daysUntil, minutesIntoDay, relativeDateLabel, timeLabel, todayOf,
 } from '@/lib/dates'
 
 const TODAY = '2027-01-02'
@@ -48,5 +48,11 @@ describe('날짜 표시', () => {
     expect(relativeDateLabel('2027-01-04', TODAY)).toBe('모레 · 1월 4일(월)')
     expect(relativeDateLabel('2027-01-05', TODAY)).toBe('1월 5일(화)')
     expect(relativeDateLabel('2027-01-01', TODAY)).toBe('1월 1일(금)')
+  })
+
+  it('시각을 오전과 오후로 쓴다', () => {
+    expect(['00:05', '09:30', '12:00', '19:00'].map(timeLabel)).toEqual([
+      '오전 12:05', '오전 9:30', '오후 12:00', '오후 7:00',
+    ])
   })
 })

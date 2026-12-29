@@ -34,8 +34,7 @@ function LoadedApp() {
   const [tab, setTab] = useState<TabKey>(data.plan ? 'today' : 'subjects')
   const [drafts, setDrafts] = useState<Drafts>({})
   const [deletingId, setDeletingId] = useState<string | null>(null)
-  // 플랜 화면(페이즈 4)과 오늘 화면(페이즈 5)을 연결할 때까지 쓰는 예시 상태
-  const [isSplit, setIsSplit] = useState(false)
+  // 오늘 화면(페이즈 5)을 연결할 때까지 쓰는 예시 상태
   const [checkedIds, setCheckedIds] = useState<string[]>(initialCheckedTaskIds)
 
   const savedData = useRef(data)
@@ -122,7 +121,7 @@ function LoadedApp() {
             onAction={() => goTo('subjects')}
           />
         )}
-        {tab === 'plan' && data.plan && <PlanScreen isSplit={isSplit} onSplit={() => setIsSplit(true)} />}
+        {tab === 'plan' && data.plan && <PlanScreen today={today} plan={data.plan} subjects={data.subjects} />}
         {tab === 'today' && data.plan && (
           <TodayScreen today={today} checkedIds={checkedIds} onToggle={toggleTask} onReplan={() => goTo('plan')} />
         )}

@@ -58,3 +58,10 @@ export function relativeDateLabel(date: string, today: string) {
   const relative = RELATIVE_DAYS[daysUntil(date, today) ?? -1]
   return relative ? `${relative} · ${dateLabel(date)}` : dateLabel(date)
 }
+
+/** '19:00'을 '오후 7:00'으로 바꾼다. */
+export function timeLabel(time: string) {
+  const [hours, minutes] = time.split(':')
+  const hour = Number(hours)
+  return `${hour < 12 ? '오전' : '오후'} ${hour % 12 || 12}:${minutes}`
+}
