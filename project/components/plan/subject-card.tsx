@@ -2,7 +2,7 @@
 
 import { useId } from 'react'
 import { daysLeftLabel } from '@/lib/dates'
-import { SCOPE_MAX_LENGTH, type Subject } from '@/lib/mock-data'
+import { SCOPE_MAX_LENGTH, TODAY, type Subject } from '@/lib/mock-data'
 import { RatingPicker } from './rating-picker'
 
 type SubjectCardProps = {
@@ -18,7 +18,7 @@ const fieldClass =
 export function SubjectCard({ index, subject, onChange, onDelete }: SubjectCardProps) {
   const id = useId()
   const cardTitle = `과목 ${index + 1}`
-  const daysLeft = daysLeftLabel(subject.examDate)
+  const daysLeft = daysLeftLabel(subject.examDate, TODAY)
 
   return (
     <section aria-labelledby={`${id}-title`} className="flex flex-col gap-5 rounded-lg border border-border p-4">
