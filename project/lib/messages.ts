@@ -21,6 +21,7 @@ export const messages = {
     importance: '중요도를 골라 주세요',
     weakness: '부족한 정도를 골라 주세요',
     examDate: '오늘 이후의 날짜를 골라 주세요',
+    examDateTooFar: '1년 안의 날짜를 골라 주세요',
   },
   exam: {
     today: '오늘 시험',

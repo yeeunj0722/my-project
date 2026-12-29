@@ -1,43 +1,79 @@
 'use client'
 
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { APP_NAME, messages } from '@/lib/messages'
-import type { Subject } from '@/lib/types'
-import { DAILY_HOURS_MAX, DAILY_HOURS_MIN, parseInteger } from '@/lib/validation'
+import type { Settings, Subject } from '@/lib/types'
+import { activeSubjects, type Drafts, editableDates, field, findErrors, SUBJECTS_MAX } from '@/lib/validation'
 import { ActionButton } from './action-button'
 import { BoltIcon } from './bolt-icon'
+import { DailyHoursEditor } from './daily-hours-editor'
+import { FinishedExams } from './finished-exams'
 import { SubjectCard } from './subject-card'
 
 type SubjectsScreenProps = {
   today: string
-  dailyHours: number | null
-  onDailyHoursChange: (value: number | null) => void
+  settings: Settings
+  onSettingsChange: (settings: Settings) => void
   subjects: Subject[]
+  drafts: Drafts
+  onDraft: (name: string, text: string | null) => void
   onSubjectChange: (id: string, patch: Partial<Subject>) => void
   onSubjectDelete: (id: string) => void
   onSubjectAdd: () => void
-  onMakePlan: () => void
+  /** 플랜에 넣을 과목이 없으면 만들지 않고 false를 돌려준다. */
+  onMakePlan: () => boolean
+}
+
+function focusField(name: string) {
+  const target = document.querySelector<HTMLElement>(`[data-field="${CSS.escape(name)}"]`)
+  target?.focus({ preventScroll: true })
+  target?.scrollIntoView({ block: 'center' })
 }
 
 export function SubjectsScreen({
   today,
-  dailyHours,
-  onDailyHoursChange,
+  settings,
+  onSettingsChange,
   subjects,
+  drafts,
+  onDraft,
   onSubjectChange,
   onSubjectDelete,
   onSubjectAdd,
   onMakePlan,
 }: SubjectsScreenProps) {
-  // 잘못 적은 값도 고칠 수 있게 화면에 남기고, 저장은 올바른 값만 한다.
-  const [draft, setDraft] = useState<string | null>(null)
-  const hoursText = draft ?? String(dailyHours ?? '')
-  const hoursInvalid = draft !== null
+  const [datesOpen, setDatesOpen] = useState(false)
+  // “플랜 짜기”를 눌렀을 때 오류가 있던 칸. 고치면 findErrors에서 빠져 문구도 사라진다.
+  const [reported, setReported] = useState<string[]>([])
+  // 넣을 과목이 없다고 안내한 순간의 목록. 과목을 고치면 안내를 거둔다.
+  const [rejected, setRejected] = useState<Subject[] | null>(null)
 
-  const changeHours = (text: string) => {
-    const hours = parseInteger(text, DAILY_HOURS_MIN, DAILY_HOURS_MAX)
-    setDraft(hours === null ? text : null)
-    onDailyHoursChange(hours)
+  const active = activeSubjects(subjects, today)
+  const finished = subjects.filter((subject) => !active.includes(subject))
+  const isFull = active.length >= SUBJECTS_MAX
+
+  const errors = findErrors({ settings, subjects, drafts, today })
+  const visibleErrors = Object.fromEntries(
+    Object.entries(errors).filter(([name]) => {
+      // 범위를 벗어난 시간은 바로 알리고, 빈칸이나 적는 중인 날짜는 누른 뒤에 알린다.
+      const isWrongNumber = Boolean(drafts[name]) && !name.endsWith(':examDate')
+      return isWrongNumber || reported.includes(name)
+    }),
+  )
+
+  const submit = () => {
+    if (active.length === 0) return setRejected(subjects)
+    const names = Object.keys(errors)
+    if (names.length === 0) {
+      if (!onMakePlan()) setRejected(subjects)
+      return
+    }
+    flushSync(() => {
+      setReported(names)
+      if (names.some((name) => name.startsWith(field.hoursOn('')))) setDatesOpen(true)
+    })
+    focusField(names[0])
   }
 
   return (
@@ -47,58 +83,71 @@ export function SubjectsScreen({
         <p className="text-sm text-muted-foreground">{messages.subjects.savedHere}</p>
       </header>
 
-      <div className="flex flex-col gap-2 rounded-lg bg-muted p-4">
-        <label htmlFor="daily-hours" className="text-base font-semibold">
-          하루 최대 공부 가능 시간
-        </label>
-        <div className="flex items-center gap-2">
-          <input
-            id="daily-hours"
-            type="number"
-            inputMode="numeric"
-            min={DAILY_HOURS_MIN}
-            max={DAILY_HOURS_MAX}
-            value={hoursText}
-            onChange={(e) => changeHours(e.target.value)}
-            aria-invalid={hoursInvalid}
-            aria-describedby={hoursInvalid ? 'daily-hours-error' : undefined}
-            className="h-12 w-20 rounded-lg border border-border bg-background px-3 text-center text-lg font-bold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground aria-invalid:border-destructive"
-          />
-          <span className="text-base">시간</span>
-        </div>
-        {hoursInvalid && (
-          <p id="daily-hours-error" className="text-sm text-destructive">
-            {messages.errors.dailyHours}
-          </p>
-        )}
-      </div>
+      <DailyHoursEditor
+        today={today}
+        settings={settings}
+        dates={editableDates(subjects, today)}
+        hasExamDate={active.some((subject) => subject.examDate !== '')}
+        open={datesOpen}
+        onOpenChange={setDatesOpen}
+        drafts={drafts}
+        errors={visibleErrors}
+        onDraft={onDraft}
+        onChange={onSettingsChange}
+      />
 
-      {subjects.length === 0 && (
+      {active.length === 0 && (
         <p className="py-10 text-center text-base text-muted-foreground">{messages.subjects.empty}</p>
       )}
 
-      <div className="flex flex-col gap-4">
-        {subjects.map((subject, index) => (
+      <div className="flex flex-col gap-4 empty:hidden">
+        {active.map((subject, index) => (
           <SubjectCard
             key={subject.id}
             index={index}
             today={today}
+            settings={settings}
             subject={subject}
+            drafts={drafts}
+            errors={visibleErrors}
+            onDraft={onDraft}
             onChange={(patch) => onSubjectChange(subject.id, patch)}
+            onFinish={() => onSubjectChange(subject.id, { finishedOn: today })}
             onDelete={() => onSubjectDelete(subject.id)}
           />
         ))}
       </div>
 
       <div className="flex flex-col gap-3">
-        <ActionButton variant="secondary" onClick={onSubjectAdd}>
+        <ActionButton
+          variant="secondary"
+          onClick={onSubjectAdd}
+          disabled={isFull}
+          aria-describedby="subjects-limit"
+          className="disabled:opacity-50 disabled:hover:bg-background"
+        >
           + 과목 추가
         </ActionButton>
-        <ActionButton onClick={onMakePlan}>
+        <p id="subjects-limit" className="text-center text-sm text-muted-foreground empty:hidden">
+          {isFull && messages.subjects.limitReached}
+        </p>
+        <ActionButton onClick={submit}>
           <BoltIcon className="size-5" />
           플랜 짜기
         </ActionButton>
+        <p role="alert" className="text-center text-sm text-destructive empty:hidden">
+          {rejected === subjects && messages.subjects.nothingToPlan}
+        </p>
       </div>
+
+      {finished.length > 0 && (
+        <FinishedExams
+          today={today}
+          subjects={finished}
+          onUndo={(id) => onSubjectChange(id, { finishedOn: null })}
+          onDelete={onSubjectDelete}
+        />
+      )}
     </div>
   )
 }

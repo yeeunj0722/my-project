@@ -6,8 +6,10 @@ import { currentTime } from '@/lib/clock'
 import { todayOf } from '@/lib/dates'
 import { messages } from '@/lib/messages'
 import { initialCheckedTaskIds } from '@/lib/mock-data'
+import { isPlannable, makePlan } from '@/lib/planner'
 import { loadData, saveData, STORAGE_KEY } from '@/lib/storage'
-import type { Subject } from '@/lib/types'
+import type { Settings, Subject } from '@/lib/types'
+import { activeSubjects, type Drafts, isReadySettings, isReadySubject } from '@/lib/validation'
 import { BottomTabs, type TabKey } from './bottom-tabs'
 import { ConfirmDialog } from './confirm-dialog'
 import { EmptyState } from './empty-state'
@@ -28,8 +30,9 @@ export function AppShell() {
 
 function LoadedApp() {
   const [data, setData] = useState(loadData)
-  const [today] = useState(() => todayOf(currentTime()))
+  const [today, setToday] = useState(() => todayOf(currentTime()))
   const [tab, setTab] = useState<TabKey>(data.plan ? 'today' : 'subjects')
+  const [drafts, setDrafts] = useState<Drafts>({})
   const [deletingId, setDeletingId] = useState<string | null>(null)
   // 플랜 화면(페이즈 4)과 오늘 화면(페이즈 5)을 연결할 때까지 쓰는 예시 상태
   const [isSplit, setIsSplit] = useState(false)
@@ -59,8 +62,10 @@ function LoadedApp() {
     window.scrollTo({ top: 0 })
   }
 
-  const changeDailyHours = (dailyHours: number | null) =>
-    setData((prev) => ({ ...prev, settings: { ...prev.settings, dailyHours } }))
+  const changeSettings = (settings: Settings) => setData((prev) => ({ ...prev, settings }))
+
+  const changeDraft = (name: string, text: string | null) =>
+    setDrafts(({ [name]: _previous, ...others }) => (text === null ? others : { ...others, [name]: text }))
 
   const updateSubject = (id: string, patch: Partial<Subject>) =>
     setData((prev) => ({
@@ -78,6 +83,18 @@ function LoadedApp() {
     setDeletingId(null)
   }
 
+  /** 입력값 검사를 통과한 뒤에 부른다. 체크한 기록은 그대로 두고 플랜만 새로 짠다. */
+  const createPlan = () => {
+    const now = currentTime()
+    const { settings, checks } = data
+    const subjects = activeSubjects(data.subjects, todayOf(now)).filter(isReadySubject)
+    setToday(todayOf(now))
+    if (!isReadySettings(settings) || !subjects.some((subject) => isPlannable(subject, now))) return false
+    setData((prev) => ({ ...prev, plan: makePlan({ subjects, settings, checks, now }) }))
+    goTo('plan')
+    return true
+  }
+
   const toggleTask = (id: string) =>
     setCheckedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
 
@@ -87,13 +104,15 @@ function LoadedApp() {
         {tab === 'subjects' && (
           <SubjectsScreen
             today={today}
-            dailyHours={data.settings.dailyHours}
-            onDailyHoursChange={changeDailyHours}
+            settings={data.settings}
+            onSettingsChange={changeSettings}
             subjects={data.subjects}
+            drafts={drafts}
+            onDraft={changeDraft}
             onSubjectChange={updateSubject}
             onSubjectDelete={setDeletingId}
             onSubjectAdd={addSubject}
-            onMakePlan={() => goTo('plan')}
+            onMakePlan={createPlan}
           />
         )}
         {tab !== 'subjects' && !data.plan && (
