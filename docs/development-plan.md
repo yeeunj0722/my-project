@@ -45,9 +45,8 @@ v0 초안은 화면 3개의 모양만 있고, 값은 `lib/mock-data.ts`의 예�
 | 없는 입력 | - | 날짜별 시간, 시작 시각, 목표 시간, 시험 당일 시간 | 3 |
 | 플랜, 오늘 화면 | 입력과 상관없는 예시 표시 | 계산한 플랜 표시 | 4, 5 |
 | AI 버튼 | 준비된 예시를 펼친다 | 페이즈 4에서 숨기고 7에서 실제로 연결 | 4, 7 |
-| 빌드 설정 | 타입 오류를 무시한다 (`ignoreBuildErrors`) | 무시하지 않는다 | 0 |
 
-현재 코드의 타입 오류는 없다. 테스트 도구는 없고, 이 컴퓨터에는 프로젝트가 쓰는 pnpm도 설치되어 있지 않다.
+페이즈 0을 마쳤다(2026-12-29). pnpm과 Vitest를 설치했고, `project/`에서 `pnpm test`, `pnpm typecheck`, `pnpm build`로 확인한다. 빌드는 타입 오류가 있으면 실패한다.
 
 ## 3. 먼저 정할 구조
 
@@ -134,10 +133,10 @@ type Check = {
 
 **할 일**
 
-- [ ] `package.json`에 적힌 버전의 pnpm을 설치하고 앱을 실행해 본다.
-- [ ] 테스트 도구 Vitest를 넣고 `test`, `typecheck` 명령을 만든다.
-- [ ] `next.config.mjs`에서 `ignoreBuildErrors`를 뺀다.
-- [ ] `AGENTS.md`의 지시대로, Next.js 코드를 쓰기 전에 `node_modules/next/dist/docs/`의 해당 안내를 확인한다.
+- [x] `package.json`에 적힌 버전의 pnpm을 설치하고 앱을 실행해 본다.
+- [x] 테스트 도구 Vitest를 넣고 `test`, `typecheck` 명령을 만든다.
+- [x] `next.config.mjs`에서 `ignoreBuildErrors`를 뺀다.
+- [x] `AGENTS.md`의 지시대로, Next.js 코드를 쓰기 전에 `node_modules/next/dist/docs/`의 해당 안내를 확인한다.
 
 **완료 기준:** 초안 화면이 그대로 열리고 `test`, `typecheck`, `build`가 모두 성공한다.
 
