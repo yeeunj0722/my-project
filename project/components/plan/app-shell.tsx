@@ -14,6 +14,7 @@ import { activeSubjects, type Drafts, field, findErrors, isReadySettings, isRead
 import { BottomTabs, type TabKey } from './bottom-tabs'
 import { ConfirmDialog } from './confirm-dialog'
 import { EmptyState } from './empty-state'
+import { GuestbookScreen } from './guestbook-screen'
 import { PlanScreen } from './plan-screen'
 import { SubjectsScreen } from './subjects-screen'
 import { TodayScreen } from './today-screen'
@@ -46,6 +47,9 @@ function LoadedApp() {
   const [reported, setReported] = useState<string[]>([])
   // 플랜에 넣을 과목이 없다고 안내한 순간의 목록. 과목을 고치면 안내를 거둔다.
   const [rejected, setRejected] = useState<Subject[] | null>(null)
+
+  // 다른 탭에 다녀와도 쓰던 방명록 글이 남게 여기서 들고 있는다.
+  const [guestbookDraft, setGuestbookDraft] = useState('')
 
   const savedData = useRef(data)
   useEffect(() => {
@@ -152,6 +156,7 @@ function LoadedApp() {
   }
 
   const allFinished = data.subjects.length > 0 && activeSubjects(data.subjects, today).length === 0
+  const needsPlan = tab === 'plan' || tab === 'today'
 
   return (
     <>
@@ -174,14 +179,14 @@ function LoadedApp() {
             onMakePlan={() => createPlan(false)}
           />
         )}
-        {tab !== 'subjects' && !data.plan && (
+        {needsPlan && !data.plan && (
           <EmptyState
             message={messages.plan.none}
             actionLabel="과목 넣으러 가기"
             onAction={() => goTo('subjects')}
           />
         )}
-        {tab !== 'subjects' && data.plan && allFinished && (
+        {needsPlan && data.plan && allFinished && (
           <EmptyState
             message={messages.exam.allFinished}
             actionLabel="새 시험 기간 시작"
@@ -204,6 +209,7 @@ function LoadedApp() {
             onReplan={() => createPlan(true)}
           />
         )}
+        {tab === 'guestbook' && <GuestbookScreen draft={guestbookDraft} onDraftChange={setGuestbookDraft} />}
       </main>
       <BottomTabs active={tab} onChange={goTo} />
       <ConfirmDialog

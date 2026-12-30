@@ -1,14 +1,15 @@
 'use client'
 
-import { BookOpen, CalendarDays, ListChecks, type LucideIcon } from 'lucide-react'
+import { BookOpen, CalendarDays, ListChecks, type LucideIcon, MessageSquareText } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-export type TabKey = 'subjects' | 'plan' | 'today'
+export type TabKey = 'subjects' | 'plan' | 'today' | 'guestbook'
 
 const TABS: { key: TabKey; label: string; icon: LucideIcon }[] = [
   { key: 'subjects', label: '과목', icon: BookOpen },
   { key: 'plan', label: '플랜', icon: CalendarDays },
   { key: 'today', label: '오늘', icon: ListChecks },
+  { key: 'guestbook', label: '방명록', icon: MessageSquareText },
 ]
 
 type BottomTabsProps = {
@@ -22,7 +23,7 @@ export function BottomTabs({ active, onChange }: BottomTabsProps) {
       aria-label="화면 이동"
       className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-background pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className="mx-auto grid max-w-[480px] grid-cols-3">
+      <ul className="mx-auto grid max-w-[480px] grid-cols-4">
         {TABS.map(({ key, label, icon: Icon }) => {
           const isActive = active === key
           return (

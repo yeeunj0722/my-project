@@ -44,6 +44,16 @@ export const messages = {
     lateNight: '늦은 밤이라면 내일 아침에 다시 짜는 게 좋아요',
     allDone: '오늘 할 일을 다 끝냈어요',
   },
+  guestbook: {
+    privacy: '누구나 볼 수 있어요. 개인정보는 적지 마세요.',
+    loading: '방명록을 불러오고 있어요',
+    empty: '아직 남긴 글이 없어요. 첫 글을 남겨 보세요',
+    loadFailed: '방명록을 불러오지 못했어요',
+    sending: '남기고 있어요',
+    invalid: '1자부터 200자까지 적어 주세요',
+    busy: '지금 글이 많이 올라오고 있어요. 1분 뒤 다시 남겨 주세요',
+    sendFailed: '글을 남기지 못했어요. 잠시 뒤 다시 눌러 주세요',
+  },
   confirm: {
     deleteSubject: { title: '이 과목을 삭제할까요?', description: '체크한 기록도 지워져요' },
     loseEditedTasks: { title: '직접 고친 할 일이 사라져요' },
