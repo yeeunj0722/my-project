@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>토르공부법 디자인 시안</title>
+<meta name="claude:search" content="토르공부법 앱 전체의 디자인 시안. 눌러 볼 수 있는 휴대폰 화면과 과목 입력, 데일리 플랜, 오늘 할 일, 확인 창의 모든 상태를 모아 보여준다. 새벽 남색 바탕에 번개 노랑을 쓴다. App UI mockup, screen gallery, prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 값의 기준은 docs/design.md다. */
+:root{--background:#0f1629;--card:#18213a;--muted:#243050;--border:#33405f;--input:#7f88a3;--foreground:#f5f5f6;--muted-foreground:#b4b8c8;--highlight:#ffe83d;--highlight-pressed:#e6cf1f;--highlight-foreground:#17171a;--destructive:#ff8080;--backdrop:rgb(0 0 0/.7)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--background);color:var(--foreground);font:16px/1.5 'Pretendard Variable',Pretendard,'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0;list-style:none}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:2px solid var(--foreground);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* 시안 페이지 */
+.wrap{max-width:1192px;margin:auto;padding-inline:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:32px 64px;align-items:center;padding-block:clamp(28px,4vw,56px)}
+.top h1{font-size:clamp(32px,5vw,52px);line-height:1.1;display:flex;gap:12px;align-items:center}
+.top h1 svg{width:.8em;flex:none;fill:var(--highlight)}
+.lead{margin-top:16px;color:var(--muted-foreground);max-width:46ch}
+.try{margin-top:24px;display:grid;gap:8px}.try li{padding-left:20px;position:relative}.try li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--input)}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px;max-width:520px}
+.sw div{font-size:14px;color:var(--muted-foreground)}.sw i{display:block;height:48px;border-radius:6px;border:1px solid var(--border);margin-bottom:6px}.sw b{display:block;color:var(--foreground);font-weight:600}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--background);border-block:1px solid var(--border)}
+nav.jump div{display:flex;gap:4px;overflow-x:auto}nav.jump a{flex:none;padding:12px;min-height:44px;color:var(--muted-foreground);text-decoration:none;font-weight:600}nav.jump a:hover{color:var(--foreground)}
+section.g{padding-top:56px;scroll-margin-top:40px}section.g>h2{font-size:28px;line-height:1.2}section.g>p{color:var(--muted-foreground);margin-top:8px}
+.cols{columns:360px;column-gap:32px;margin-top:24px}
+figure{break-inside:avoid;padding-bottom:40px}figcaption{padding-bottom:12px}figcaption b{display:block;font-size:18px}figcaption span{font-size:14px;color:var(--muted-foreground)}
+.lap{margin-top:24px;border:1px solid var(--border);border-radius:8px;overflow:hidden}.lap .app{max-width:480px;margin:auto;border:0;border-radius:0}
+footer{padding-block:24px 64px;color:var(--muted-foreground)}
+
+/* 앱 */
+.app{position:relative;background:var(--background);border:1px solid var(--border);border-radius:8px;overflow:hidden;max-width:400px}
+.live{width:100%;height:min(760px,90vh);display:flex;flex-direction:column;border:8px solid #060a15;outline:1px solid var(--input);border-radius:32px;max-width:392px;margin-inline:auto}
+.live .scr{flex:1;overflow-y:auto}
+.scr{padding:32px 16px;display:flex;flex-direction:column;gap:24px}
+.scr>*{flex:none}
+.part .scr{padding-block:16px}
+h3.t{font-size:24px;line-height:32px;font-weight:700}
+.sub{font-size:14px;line-height:20px;color:var(--muted-foreground)}
+.hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.prog{font-size:30px;line-height:36px;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.st{display:flex;flex-direction:column;gap:12px}.s8{gap:8px}.s16{gap:16px}
+.btn{min-height:52px;width:100%;border-radius:6px;padding:0 16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.pri{background:var(--highlight);color:var(--highlight-foreground)}.pri:active{background:var(--highlight-pressed)}.pri svg{width:20px;height:20px;fill:currentColor}
+.sec{background:var(--card);border:1px solid var(--input)}.sec:hover{background:var(--muted)}
+.wait{border:2px dashed var(--border);color:var(--muted-foreground);cursor:default}
+.lock{opacity:.5}
+.sm{width:auto;min-height:44px;font-size:14px;padding:0 12px}
+.txt{min-height:44px;padding:0 12px;border-radius:6px;font-size:14px;font-weight:500;color:var(--muted-foreground)}.txt:hover{background:var(--muted);color:var(--foreground)}
+.err{font-size:14px;line-height:20px;color:var(--destructive)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}.pad{padding:16px}
+.out{border:2px dashed var(--border);border-radius:8px;color:var(--muted-foreground);overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.cap{font-size:14px;line-height:20px;font-weight:600}
+.f{height:48px;width:100%;background:var(--background);border:1px solid var(--input);border-radius:6px;padding:0 12px;display:flex;align-items:center}
+.f.bad{border-color:var(--destructive)}textarea.f{height:96px;padding:12px;resize:none;display:block}.n{width:80px;text-align:center;font-size:18px;font-weight:700;justify-content:center;flex:none}.nm{font-size:18px;font-weight:700}.nm+.err{margin-top:8px}::placeholder{color:var(--muted-foreground);opacity:1}
+.lab{font-weight:600}.five{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.five button{height:44px;border:1px solid var(--input);border-radius:6px;background:var(--background);font-weight:600;text-align:center}.five [aria-pressed=true]{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+.ul{min-height:44px;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px;align-self:flex-start}
+.exam{background:var(--muted);border-bottom:1px solid var(--border);padding:8px 16px;font-size:14px;line-height:20px;font-weight:700}
+.dh{padding:16px 16px 12px;font-weight:700}.dh span{color:var(--muted-foreground);font-size:14px;font-weight:600}
+.task{margin:0 8px 4px;padding:12px 8px 12px 18px;border-radius:6px}.task.one{background:var(--muted);border-left:6px solid var(--highlight);padding-left:12px}.card>.task:last-child{margin-bottom:12px}
+.tl{display:flex;gap:12px;align-items:baseline;font-weight:600}.tl i{font-style:normal;width:16px;font-size:14px;color:var(--muted-foreground);font-weight:700}.tl b{flex:1;font-weight:600}.tl em{font-style:normal;font-weight:400}.one .tl b{font-size:20px;line-height:28px;font-weight:700}.one .tl em{font-weight:700}
+.why{padding-left:28px;font-size:14px;color:var(--muted-foreground)}
+.ai{padding-left:28px;margin-top:4px}.ai>button{display:block;width:100%;min-height:44px;padding:8px;margin-left:-8px;border-radius:6px}.ai>button:hover,.ck:hover,.tx:hover{background:color-mix(in srgb,var(--muted-foreground) 14%,transparent)}
+.off{color:var(--muted-foreground)!important;text-decoration:line-through}
+.ed{padding:4px 0 8px}.ed .row{margin-top:8px}.ed .row span{font-size:14px;color:var(--muted-foreground);margin-right:auto}.ed .sm{border-radius:6px}
+.empty{padding:0 16px 16px;color:var(--muted-foreground)}
+.ck{display:flex;width:100%;min-height:52px;align-items:center;gap:16px;padding:8px 16px;font-weight:600}.ck i{width:24px;height:24px;border:2px solid var(--input);border-radius:4px;display:grid;place-items:center;flex:none}.ck[aria-checked=true] i{background:var(--foreground);border-color:var(--foreground);color:var(--background)}.ck i svg{width:16px;height:16px;stroke-width:3}
+.tx{display:block;width:calc(100% - 48px);margin-left:48px;min-height:44px;padding:8px;border-radius:6px}.has .ck{min-height:44px;padding-bottom:0}.in{padding:0 16px 0 56px}
+.bot{display:grid;grid-template-columns:repeat(3,1fr);background:var(--background);border-top:1px solid var(--border)}.bot button{height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;line-height:20px;color:var(--muted-foreground);font-weight:500;position:relative}.bot [aria-current]{color:var(--foreground);font-weight:700}.bot [aria-current]::before{content:"";position:absolute;top:-1px;left:24px;right:24px;height:2px;background:var(--foreground)}.bot button:focus-visible{outline-offset:-4px}
+.dim{background:var(--backdrop);display:grid;place-items:center;padding:16px;min-height:240px}.live .dim{position:absolute;inset:0;z-index:3}
+.dlg{width:100%;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:8px;text-align:center}.dlg h4{font-size:18px;line-height:28px}.dlg p{color:var(--muted-foreground)}.dlg div{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.c{text-align:center}.big{font-size:18px;font-weight:700;text-align:center}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.app{max-width:none}.live{max-width:392px}}
+@media(max-width:420px){.live{border-width:4px;border-radius:20px}}
+</style></head><body>
+<div class="wrap top">
+<div><h1><svg viewBox="4 2 16 20" aria-hidden="true"><path d="M14 2 4.5 13.5H11L9.5 22 19.5 10H13z"/></svg>토르공부법 디자인 시안</h1>
+<p class="lead">새벽 밤하늘에 번개 하나. 노랑은 주요 버튼과 1순위 할 일에만 써서, 화면을 열면 무엇부터 할지 바로 보입니다.</p>
+<ul class="try"><li>휴대폰 화면은 눌러 볼 수 있습니다. 아래 탭으로 세 화면을 오갑니다.</li><li>플랜에서 “AI로 할 일 나누기”를 누르고, 생긴 문구를 눌러 고쳐 보세요.</li><li>오늘 탭에서 할 일을 모두 체크하면 완료 문구가 나옵니다.</li></ul>
+<div class="sw" id="sw"></div></div>
+<div class="app live" id="live"></div>
+</div>
+<nav class="jump" aria-label="시안 목록"><div class="wrap"><a href="#subjects">과목 입력</a><a href="#plan">데일리 플랜</a><a href="#today">오늘 할 일</a><a href="#dialogs">확인 창</a><a href="#laptop">노트북</a></div></nav>
+<main class="wrap" id="all"></main>
+<footer class="wrap"><p>모양을 보기 위한 시안이라 플랜을 실제로 계산하지 않습니다. “플랜 짜기”와 “다시 짜기”는 화면만 옮기고, AI 할 일은 미리 적어 둔 예시입니다. 과목과 날짜는 화면기획서의 예시를 썼습니다.</p></footer>
+<script>{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`)
+const ic=(d,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d.map(p=>`<path d="${p}"/>`).join('')}</svg>`
+const bolt='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4.5 13.5H11L9.5 22 19.5 10H13z"/></svg>'
+const I={sub:['M12 7v14','M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'],plan:['M8 2v4','M16 2v4','M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z','M3 10h18','M8 14h.01','M12 14h.01','M16 14h.01','M8 18h.01','M12 18h.01','M16 18h.01'],today:['M13 5h8','M13 12h8','M13 19h8','m3 17 2 2 4-4','m3 7 2 2 4-4'],down:['m6 9 6 6 6-6'],up:['m18 15-6-6-6 6'],ck:['M20 6 9 17l-5-5']}
+const T={n0:'3장 TCP 연결 과정 정리',n1:'3장 혼잡 제어 정리',n2:'3장 연습 문제 풀이',n3:'4장 IP 주소와 서브넷 정리',n4:'4장 라우팅 알고리즘 정리',n5:'4장 연습 문제 풀이',o0:'5장 스케줄링 기본 개념 정리',o1:'5장 FCFS, SJF 비교 정리',o2:'5장 라운드 로빈 정리',o3:'5장 연습 문제 풀이',o4:'6장 임계 구역 문제 정리',o5:'6장 뮤텍스와 세마포어 정리',o6:'6장 생산자-소비자 문제 풀이',o7:'6장 연습 문제 풀이'}
+const N={n:'네트워크',o:'운영체제',g:'교양'},ks=s=>s?s.split(' '):[]
+
+/* 함께 쓰는 부품. x는 화면 상태다. */
+const pri=(t,a='',b=0)=>`<button type="button" class="btn pri" data-a="${a}">${b?bolt:''}${t}</button>`
+const sec=(t,a='',c='')=>`<button type="button" class="btn sec ${c}" data-a="${a}"${c==='lock'?' disabled':''}>${t}</button>`
+const err=t=>t?`<p class="err">${t}</p>`:''
+const tabs=on=>`<div class="bot">${[['sub','과목'],['plan','플랜'],['today','오늘']].map(([k,t])=>`<button type="button" data-a="tab:${k}"${k===on?' aria-current="page"':''}>${ic(I[k])}${t}</button>`).join('')}</div>`
+const app=(body,on)=>`<div class="scr" tabindex="-1">${body}</div>${on?tabs(on):''}`
+const word=(x,k)=>x.t?.[k]??T[k]
+const editor=(x,k)=>`<div class="ed"><input class="f" id="${x.live?'edit':''}" aria-label="할 일 문구" maxlength="40" value="${esc(x.draft??word(x,k))}"><div class="row"><span>${(x.draft??word(x,k)).length}/40</span>${sec('취소','cancel','sm')}<button type="button" class="btn pri sm" data-a="save">완료</button></div></div>`
+
+/* 화면 1 */
+const O={k:'o',name:'운영체제',imp:5,weak:4,date:'2027. 01. 05.',left:'3일 남음',scope:'5장 스케줄링, 6장 동기화'},NW={k:'n',name:'네트워크',imp:4,weak:3,date:'2027. 01. 04.',left:'2일 남음',scope:'3장 전송 계층, 4장 네트워크 계층'},G={k:'g',name:'교양',imp:2,weak:2,date:'2027. 01. 05.',left:'3일 남음',scope:''}
+const val=(x,k,d)=>esc(x.f?.[k]??d),id=(x,k)=>x.live?` id="f-${k}" data-f="${k}"`:''
+const five=(x,k,v,l)=>{const s=x.f?.[k]??v;return `<div class="five" role="group" aria-label="${l}">${[1,2,3,4,5].map(n=>`<button type="button" aria-pressed="${n==s}" data-a="rate:${k}:${n}">${n}</button>`).join('')}</div>`}
+const hours=(x,k,l,v,o={})=>`<div class="st s8"><div class="row"><div><div class="lab">${l}</div>${o.st?`<div class="sub">${o.st}</div>`:''}</div><div class="row" style="gap:8px;flex:none">${o.badge?`<span class="cap off" style="text-decoration:none">${o.badge}</span>`:''}<input class="f n ${o.e?'bad':''}"${id(x,k)} aria-label="${l}" inputmode="numeric" value="${val(x,k,v)}">시간</div></div>${err(o.e)}${o.reset?'<button type="button" class="ul">자동 계산으로 되돌리기</button>':''}</div>`
+const subject=(x,s,i)=>{const e=s.e||{};return `<div class="card pad st" style="gap:20px"><div><div class="row" style="margin-top:-8px"><span class="cap" style="color:var(--muted-foreground)">과목 ${i+1}</span><button type="button" class="txt" data-a="dlg:del" style="margin-right:-12px">삭제</button></div><input class="f nm ${e.name?'bad':''}"${id(x,s.k+'name')} aria-label="과목 이름" placeholder="과목 이름" maxlength="30" value="${val(x,s.k+'name',s.name)}">${err(e.name)}</div>
+<div class="st s8"><div class="lab">중요도</div>${five(x,s.k+'imp',s.imp,'중요도')}<p class="sub">1 = P/F 과목, 5 = 전공필수</p>${err(e.imp)}</div>
+<div class="st s8"><div class="row"><span class="lab">부족한 정도</span><span class="sub">5가 가장 부족</span></div>${five(x,s.k+'weak',s.weak,'부족한 정도')}</div>
+${hours(x,s.k+'goal','목표 공부 시간',s.goal??(x.f?.[s.k+'weak']??s.weak)*2,{st:s.goal?'직접 고침':'(자동 계산)',e:e.goal,reset:s.goal})}
+<div class="st s8"><div class="lab">시험 날짜</div><div class="row"><div class="f ${e.date?'bad':''}">${s.date||'<span class="off" style="text-decoration:none">날짜 고르기</span>'}</div>${s.left?`<b style="flex:none">${s.left}</b>`:''}</div>${err(e.date)}${s.left==='오늘 시험'?sec('시험 끝났어요'):''}</div>
+<div class="st s8"><div class="lab">시험 시작 시각 (선택)</div><div class="row" style="gap:4px"><div class="f">${s.time||'<span class="off" style="text-decoration:none">시각 고르기</span>'}</div>${s.time?'<button type="button" class="txt" style="flex:none">지우기</button>':''}</div>${s.time?hours(x,s.k+'day','시험 당일 공부 시간',5,{st:'(자동 계산)'}):''}<p class="sub">${s.time?'시험 시작 전까지 플랜에 넣어요':'비워 두면 시험 당일에는 이 과목을 플랜에 넣지 않아요'}</p></div>
+<div class="st s8"><div class="row"><span class="lab">시험 범위 (선택)</span><span class="sub">${s.scope.length}/300</span></div><textarea class="f"${id(x,s.k+'scope')} aria-label="시험 범위" maxlength="300">${val(x,s.k+'scope',s.scope)}</textarea><p class="sub">적은 내용은 구글 AI로 보내져요. 이름이나 학번은 적지 마세요.</p></div></div>`}
+const maxHours=(x,o={})=>`<div class="card pad st" style="padding-bottom:8px">${hours(x,'max','하루 최대 공부 가능 시간',o.v??5,{e:o.e})}<button type="button" class="row" style="min-height:44px;font-weight:500" data-a="open" aria-expanded="${!!o.open}">날짜별로 다르게 넣기${ic(I[o.open?'up':'down'])}</button>${o.open?[['1월 2일(토) 오늘',5],['1월 3일(일)',5],['1월 4일(월)',3,'고침']].map(([l,v,b],i)=>hours(x,'d'+i,l,v,{badge:b})).join('')+'<div></div>':''}</div>`
+const finished=(rows)=>`<div class="out" style="padding:12px 16px"><div class="cap">끝난 시험</div>${rows.map(([n,d,u])=>`<div class="row" style="gap:4px"><span style="flex:1">${n}&ensp;${d}</span>${u?'<button type="button" class="txt">되돌리기</button>':''}<button type="button" class="txt">삭제</button></div>`).join('')}</div>`
+const subjects=(x,o)=>app(`<div><h3 class="t">토르공부법</h3><p class="sub">이 기기에만 저장돼요</p></div>${maxHours(x,o.max)}${o.list.length?`<div class="st s16">${o.list.map((s,i)=>subject(x,s,i)).join('')}</div>`:'<p class="c off" style="text-decoration:none;padding-block:40px">아직 넣은 과목이 없어요</p>'}<div class="st">${sec('+ 과목 추가','',o.full?'lock':'')}${o.full?'<p class="sub c">과목은 10개까지 넣을 수 있어요</p>':''}${pri('플랜 짜기','tab:plan',1)}${o.none?'<p class="err c">시험이 남은 과목을 추가해 주세요</p>':''}</div>${o.fin?finished(o.fin):''}`,'sub')
+
+/* 화면 2 */
+const task=(x,r,i)=>{const [k,h,why,keys]=r;return `<div class="task ${i?'':'one'}"><div class="tl"><i>${i+1}</i><b>${N[k]}</b><em>${h}시간</em></div><p class="why">${why}</p>${x.ai&&keys?`<div class="ai">${ks(keys).map(q=>x.edit===q?editor(x,q):`<button type="button" data-a="edit:${q}" class="${x.done?.includes(q)?'off':''}">${esc(word(x,q)||N[k]+' 1시간')}</button>`).join('')}</div>`:''}</div>`}
+const day=(x,d)=>`<div class="card">${d.ex?`<div class="exam">${d.ex.map(e=>`<p>시험: ${e}</p>`).join('')}</div>`:''}<div class="row dh">${d.d}<span>${d.h}</span></div>${(d.r||[]).map((r,i)=>task(x,r,i)).join('')}${d.m?`<p class="empty">${d.m}</p>`:''}</div>`
+const extra=(x,l)=>`<div class="out pad"><div class="cap" style="margin-bottom:8px">시간이 남으면 보기</div>${l.length?l.map(([k,h,keys])=>`<div class="row">${N[k]}<span>${h}시간</span></div>${x.ai&&keys?`<ul class="sub" style="padding:2px 0 8px 12px;font-size:16px;line-height:28px">${ks(keys).map(q=>`<li>${T[q]}</li>`).join('')}</ul>`:''}`).join(''):'모든 과목이 플랜에 들어갔어요'}</div>`
+const aiBox=(x)=>`<div class="st s8">${x.wait?'<button type="button" class="btn wait" disabled>할 일을 나누고 있어요</button>':pri('AI로 할 일 나누기','ai')}${x.ai?'<p class="sub">AI가 나눈 할 일이라 실제 범위와 다를 수 있어요</p>':''}${err(x.fail)}</div>`
+const why=(i,w,t)=>`중요 ${i} · 부족 ${w} · ${t}`
+const D1={d:'오늘 · 1월 2일(토)',h:'5시간',r:[['n',5,why(4,3,'시험 2일 전'),'n0 n1 n2 n3 n4']]},D2={d:'내일 · 1월 3일(일)',h:'5시간',r:[['n',1,why(4,3,'시험 1일 전'),'n5'],['o',4,why(5,4,'시험 2일 전'),'o0 o1 o2 o3']]},D3={d:'모레 · 1월 4일(월)',h:'5시간',ex:['네트워크'],r:[['o',4,why(5,4,'시험 1일 전'),'o4 o5 o6 o7'],['g',1,why(2,2,'시험 1일 전')]]},D4={d:'1월 5일(화)',h:'시험 날',ex:['운영체제, 교양']}
+const BASE=[D1,D2,D3,D4]
+const plan=(x,days=BASE,ex=[['g',3]])=>app(`<h3 class="t">데일리 플랜</h3>${aiBox(x)}<div class="st s16">${days.map(d=>day(x,d)).join('')}</div>${extra(x,ex)}`,'plan')
+
+/* 화면 3 */
+const check=(x,k,on,isX)=>{const w=x.ai&&T[k]?word(x,k):'';return `<li class="${w?'has':''}"><button type="button" class="ck ${on?'done':''}" role="checkbox" aria-checked="${on}" data-a="${isX?'more':'check'}:${k}"><i>${on?ic(I.ck):''}</i><span class="${on?'off':''}">${N[k[0]]} 1시간</span></button>${!w?'':x.edit===k?`<div class="in">${editor(x,k)}</div>`:`<button type="button" class="tx ${on?'off':''}" data-a="edit:${k}">${esc(w)}</button>`}</li>`}
+const box=(t,inner,note,out)=>`<div class="${out?'out':'card'}" style="padding-bottom:4px"><div class="row cap" style="padding:12px 16px 4px"><span>${t}</span>${note?`<span>${note}</span>`:''}</div>${inner}</div>`
+const list=(x,s,done=[],m)=>`<ul>${ks(s).map(k=>check(x,k,done.includes(k),m)).join('')}</ul>`
+const examBox=l=>`<div class="card" style="border-color:var(--input)"><div class="exam">오늘 시험</div><div class="st s8" style="padding:12px 12px 12px 16px">${l.map(([n,t,u])=>`<div class="row"><span class="lab">${n} <span class="sub">${t}</span></span>${sec(u?'되돌리기':'시험 끝났어요','','sm')}</div>`).join('')}</div></div>`
+const today=(x,o)=>{const done=o.done||[],n=ks(o.list).length,c=ks(o.list).filter(k=>done.includes(k)).length,m=ks(o.extra).filter(k=>done.includes(k)).length
+return app(`<div class="hd"><div><h3 class="t">오늘 할 일</h3><p class="sub">${o.date}</p></div><div class="prog"><span class="sr">완료한 시간 </span>${c} / ${n}시간</div></div>${o.ex?examBox(o.ex):''}${n&&c===n?'<p class="big" role="status">오늘 할 일을 다 끝냈어요</p>':''}${n?box('할 일',list(x,o.list,done)):'<p class="c off" style="text-decoration:none">남은 할 일이 없어요</p>'}${o.fin?box('오늘 끝낸 일',list(x,o.fin,ks(o.fin)),ks(o.fin).length+'시간',1):''}${o.late?box(`밀린 일 ${ks(o.late).length}개`,`<p class="sub" style="padding:4px 16px">${o.lateDate} 몫</p>${list(x,o.late)}`):'<p style="color:var(--muted-foreground)">밀린 일 0개</p>'}${o.extra?box('시간이 남으면 보기',list(x,o.extra,done,1),m?m+'시간 더 했어요':'',1):''}<div class="st">${pri('다시 짜기','tab:plan',1)}<p class="sub c">늦은 밤이라면 내일 아침에 다시 짜는 게 좋아요</p></div>`,'today')}
+const blank=(m,b,on)=>app(`<div class="st" style="gap:32px;padding:64px 0 48px"><p class="big">${m}</p>${pri(b,'tab:sub')}</div>`,on)
+const DL={del:['이 과목을 삭제할까요?','체크한 기록도 지워져요','삭제'],edit:['직접 고친 할 일이 사라져요','','계속'],neu:['과목과 플랜, 체크 기록이 모두 지워져요','','모두 지우기']}
+const dlg=k=>{const [t,p,b]=DL[k];return `<div class="dim"><div class="dlg" role="alertdialog" aria-label="${t}"><h4>${t}</h4>${p?`<p>${p}</p>`:''}<div>${sec('취소','no')}${pri(b,'yes')}</div></div></div>`}
+
+/* 모든 상태. 순서와 번호는 화면기획서를 따른다. */
+const A={ai:1},Z={},late='n2 n3 n4',cards=(x,l)=>`<div class="scr">${l}</div>`
+const groups=[
+['subjects','화면 1. 과목 입력','과목과 공부할 수 있는 시간을 넣고 플랜을 짭니다.',[
+['처음 열었을 때','1-2',subjects(Z,{max:{v:''},list:[],none:1})],
+['과목을 다 넣은 기본 모습','1-1',subjects(Z,{list:[O,NW,G]})],
+['잘못 넣은 값이 있을 때','1-3',subjects(Z,{max:{v:20,e:'1부터 16 사이의 정수로 적어 주세요'},list:[{k:'e',name:'',weak:3,goal:25,date:'',scope:'',e:{name:'과목 이름을 적어 주세요',imp:'중요도를 골라 주세요',goal:'1부터 20 사이의 정수로 적어 주세요',date:'오늘 이후의 날짜를 골라 주세요'}}]})],
+['날짜별 시간, 고친 목표, 시작 시각','1-5',subjects(Z,{max:{open:1},list:[{...O,goal:10},{...G,time:'오후 7:00'}]})],
+['오늘 시험과 끝난 시험','1-4',subjects(Z,{list:[{...NW,left:'오늘 시험'}],fin:[['영어','1월 4일(월)',1],['글쓰기','1월 1일(금)']]})],
+['과목 10개를 채웠을 때','1-1, 버튼 부분',cards(Z,`<div class="st">${sec('+ 과목 추가','','lock')}<p class="sub c">과목은 10개까지 넣을 수 있어요</p>${pri('플랜 짜기','',1)}</div>`),1]]],
+['plan','화면 2. 데일리 플랜','날마다 무엇부터 볼지 보여줍니다. AI 부분은 페이즈 8과 9에서 개발할 모습입니다.',[
+['플랜을 막 짰을 때','2-1',plan(Z)],
+['AI가 할 일을 나눈 뒤','2-2 · 페이즈 8',plan(A)],
+['AI를 기다릴 때','2-3 · 페이즈 8',cards(Z,aiBox({wait:1})),1],
+['무료 사용량을 다 썼을 때','2-3 · 페이즈 8',cards(Z,aiBox({fail:'지금은 AI를 쓸 수 없어요. 플랜은 그대로 쓸 수 있어요'})),1],
+['답이 없거나 오류가 났을 때','2-3 · 페이즈 8',cards(Z,aiBox({fail:'할 일을 나누지 못했어요. 잠시 뒤 다시 눌러 주세요'})),1],
+['할 일 문구를 고칠 때','2-6 · 페이즈 9',cards(Z,day({ai:1,edit:'n1',draft:'3장 혼잡 제어 그래프 그리기'},D1)),1],
+['밀린 뒤 다시 짰을 때','2-4',plan(A,[{d:'오늘 · 1월 3일(일)',h:'5시간',r:[['n',2,why(4,3,'시험 1일 전'),'n2 n3'],['o',3,why(5,4,'시험 2일 전'),'o0 o1 o2']]},{d:'내일 · 1월 4일(월)',h:'5시간',ex:['네트워크'],r:[['o',5,why(5,4,'시험 1일 전'),'o3 o4 o5 o6 o7']]},{...D4,d:'모레 · 1월 5일(화)'}],[['n',2,'n4 n5'],['g',4]])],
+['쉬는 날, 할 일이 없는 날','2-5',cards(Z,day(Z,{d:'내일 · 1월 3일(일)',h:'0시간',m:'공부를 쉬는 날이에요'})+day(Z,{d:'모레 · 1월 4일(월)',h:'0시간',m:'남은 할 일이 없어요'})),1],
+['시험 당일에도 공부할 때','2-7',cards(Z,day(Z,D3)+day(Z,{d:'1월 5일(화)',h:'3시간',ex:['운영체제','교양 오후 7:00'],r:[['g',3,why(2,2,'시험 당일')]]})+extra(Z,[])),1]]],
+['today','화면 3. 오늘 할 일','한 시간씩 체크하고, 밀리면 다시 짭니다.',[
+['공부하는 중','3-1',today(A,{date:'1월 2일(토)',list:'n0 n1 n2 n3 n4',done:['n0','n1'],extra:'g0 g1 g2'})],
+['밀린 일이 있을 때','3-2',today(A,{date:'1월 3일(일)',list:'n5 o0 o1 o2 o3',late,lateDate:'1월 2일(토)',extra:'g0 g1 g2'})],
+['같은 날 다시 짠 뒤','3-3',today(A,{date:'1월 2일(토)',list:late,fin:'n0 n1',extra:'g0 g1 g2'})],
+['오늘 몫을 다 끝냈을 때','3-4',today(A,{date:'1월 2일(토)',list:'n0 n1 n2 n3 n4',done:['n0','n1','n2','n3','n4','g0'],extra:'g0 g1 g2'})],
+['시험 당일','3-6',today(A,{date:'1월 5일(화)',ex:[['운영체제','시험 끝',1],['교양','오후 7:00']],list:'g0 g1 g2'})],
+['플랜이 없을 때','3-5',blank('아직 플랜이 없어요','과목 넣으러 가기','today')],
+['시험이 모두 끝났을 때','3-5',blank('시험이 모두 끝났어요. 고생했어요!','새 시험 기간 시작','today')]]],
+['dialogs','확인 창','되돌릴 수 없는 일을 하기 전에 한 번 묻습니다.',[
+['과목을 삭제할 때','4-1',dlg('del'),1],['직접 고친 할 일이 지워질 때','4-1 · 페이즈 9',dlg('edit'),1],['새 시험 기간을 시작할 때','4-1',dlg('neu'),1]]]]
+document.getElementById('all').innerHTML=groups.map(([i,t,p,l])=>`<section class="g" id="${i}"><h2>${t}</h2><p>${p}</p><div class="cols">${l.map(([n,c,h,part])=>`<figure><figcaption><b>${n}</b><span>화면기획서 ${c}</span></figcaption><div class="app ${part?'part':''}" inert>${h}</div></figure>`).join('')}</div></section>`).join('')+`<section class="g" id="laptop"><h2>노트북에서 볼 때</h2><p>같은 화면을 최대 480px 너비로 가운데에 둡니다.</p><div class="lap"><div class="app" inert>${plan(A)}</div></div></section>`
+document.getElementById('sw').innerHTML=[['background','바탕'],['card','카드'],['muted','1순위, 시험 띠'],['foreground','글자, 고른 값'],['highlight','번개 노랑'],['destructive','고칠 값']].map(([v,t])=>`<div><i style="background:var(--${v})"></i><b>${t}</b>${getComputedStyle(document.documentElement).getPropertyValue('--'+v).trim().toUpperCase()}</div>`).join('')
+
+/* 눌러 보는 휴대폰 */
+const live=document.getElementById('live'),START={live:1,tab:'plan',ai:0,wait:0,edit:null,draft:null,dlg:null,open:0,done:['n0','n1'],t:{},f:{}}
+let S=START,timer
+const draw=(top)=>{const y=live.querySelector('.scr')?.scrollTop||0
+live.innerHTML=(S.tab==='sub'?subjects(S,{max:{open:S.open},list:[O,NW,G]}):S.tab==='plan'?plan(S):today(S,{date:'1월 2일(토)',list:'n0 n1 n2 n3 n4',done:S.done,extra:'g0 g1 g2'}))+(S.dlg?dlg(S.dlg):'')
+live.querySelector('.scr').scrollTop=top?0:y;live.querySelectorAll('.scr,.bot').forEach(e=>e.inert=!!S.dlg)}
+const askAi=()=>{S.t=Object.fromEntries(Object.entries(S.t).filter(([k])=>S.done.includes(k)));S.wait=1;S.edit=null;draw(1);clearTimeout(timer);timer=setTimeout(()=>{S.wait=0;S.ai=1;draw()},1400)}
+const save=()=>{const v=document.getElementById('edit').value.trim();if(v!==word(S,S.edit))S.t[S.edit]=v;S.edit=S.draft=null;draw()}
+live.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return
+const a=b.dataset.a,[k,v,n]=a.split(':');let top=false
+if(k==='tab'){S.tab=v;S.edit=S.draft=null;top=true}
+else if(k==='ai'){if(Object.keys(S.t).some(q=>!S.done.includes(q)))S.dlg='edit';else return askAi()}
+else if(k==='check'||k==='more')S.done=S.done.includes(v)?S.done.filter(q=>q!==v):[...S.done,v]
+else if(k==='edit'){S.edit=v;S.draft=null}
+else if(k==='cancel')S.edit=S.draft=null
+else if(k==='save')return save()
+else if(k==='dlg')S.dlg=v
+else if(k==='no')S.dlg=null
+else if(k==='yes'){const w=S.dlg;S.dlg=null;if(w==='edit')return askAi()}
+else if(k==='rate'){S.f[v]=+n;if(v.endsWith('weak'))delete S.f[v[0]+'goal']}
+else if(k==='open')S.open=S.open?0:1
+else return
+draw(top);(k==='edit'?document.getElementById('edit'):k==='dlg'||S.dlg?live.querySelector('.dlg button'):live.querySelector(`[data-a="${a}"]`))?.focus({preventScroll:k!=='edit'})})
+live.addEventListener('input',e=>{const t=e.target;if(t.id==='edit'){S.draft=t.value;t.parentNode.querySelector('span').textContent=t.value.length+'/40'}else if(t.dataset.f){S.f[t.dataset.f]=t.value;if(t.tagName==='TEXTAREA')t.parentNode.querySelector('.row .sub').textContent=t.value.length+'/300'}})
+/* 한글을 조합하는 중의 Enter는 저장하지 않는다. */
+live.addEventListener('keydown',e=>{if(e.target.id==='edit'&&e.key==='Enter'&&!e.isComposing)save();if(e.key==='Escape'&&S.dlg){S.dlg=null;draw()}})
+const hot=window.claude?.hot,boot=d=>{S={...START,...d,wait:0};draw(1)}
+hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data??{})
+}</script></body></html>
