@@ -17,8 +17,8 @@ export function ConfirmDialog({ open, title, description, confirmLabel, onConfir
   return (
     <AlertDialog.Root open={open} onOpenChange={(next) => !next && onCancel()}>
       <AlertDialog.Portal>
-        <AlertDialog.Backdrop className="fixed inset-0 z-20 bg-foreground/40" />
-        <AlertDialog.Popup className="fixed top-1/2 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-[400px] -translate-1/2 flex-col gap-6 rounded-lg bg-background p-6 focus-visible:outline-none">
+        <AlertDialog.Backdrop className="fixed inset-0 z-20 bg-backdrop" />
+        <AlertDialog.Popup className="fixed top-1/2 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-[400px] -translate-1/2 flex-col gap-6 rounded-lg border border-border bg-card p-6 focus-visible:outline-none">
           <div className="flex flex-col gap-1 text-center">
             <AlertDialog.Title className="text-lg font-bold">{title}</AlertDialog.Title>
             {description && (

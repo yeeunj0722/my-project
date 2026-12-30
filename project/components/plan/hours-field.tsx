@@ -47,7 +47,7 @@ export function HoursField({ name, label, status, badge, value, error, onChange,
             onChange={(e) => onChange(e.target.value)}
             aria-invalid={Boolean(error)}
             aria-describedby={`${id}-status ${id}-badge ${id}-error`}
-            className="h-12 w-20 rounded-lg border border-border bg-background px-3 text-center text-lg font-bold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground aria-invalid:border-destructive"
+            className="h-12 w-20 rounded-md border border-input bg-background px-3 text-center text-lg font-bold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground aria-invalid:border-destructive"
           />
           <span className="text-base">시간</span>
         </div>

@@ -105,7 +105,7 @@ export function SubjectsScreen({
           onClick={onSubjectAdd}
           disabled={isFull}
           aria-describedby="subjects-limit"
-          className="disabled:opacity-50 disabled:hover:bg-background"
+          className="disabled:opacity-50 disabled:hover:bg-card"
         >
           + 과목 추가
         </ActionButton>

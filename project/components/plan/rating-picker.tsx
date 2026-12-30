@@ -44,7 +44,7 @@ export function RatingPicker({ name, label, hint, guide, error, value, onChange,
               />
               <label
                 htmlFor={id}
-                className="flex h-11 cursor-pointer items-center justify-center rounded-lg border border-border bg-background text-base font-semibold text-foreground tabular-nums transition-colors hover:bg-muted peer-checked:border-foreground peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground"
+                className="flex h-11 cursor-pointer items-center justify-center rounded-md border border-input bg-background text-base font-semibold text-foreground tabular-nums transition-colors hover:bg-muted peer-checked:border-foreground peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground"
               >
                 <span className="sr-only">{`${label} `}</span>
                 {option}

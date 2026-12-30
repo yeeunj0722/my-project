@@ -60,9 +60,9 @@ function examLines(exams: DayView['exams']) {
 
 function DayCard({ day, today }: { day: DayView; today: string }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-border">
+    <article className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
       {day.exams.length > 0 && (
-        <div className="border-b border-border bg-foreground px-4 py-2 text-sm font-bold text-background">
+        <div className="border-b border-border bg-muted px-4 py-2 text-sm font-bold">
           {examLines(day.exams).map((line, index) => (
             <p key={index}>{`시험: ${line}`}</p>
           ))}
@@ -99,7 +99,7 @@ function TaskRow({ task, rank, date }: { task: TaskGroup; rank: number; date: st
   return (
     <div
       className={cn(
-        'flex flex-col gap-1 rounded-lg py-3 pr-2',
+        'flex flex-col gap-1 rounded-md py-3 pr-2',
         isTop ? 'border-l-[6px] border-highlight bg-muted pl-3' : 'pl-[18px]',
       )}
     >

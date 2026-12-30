@@ -9,7 +9,7 @@ type FinishedExamsProps = {
 }
 
 const buttonClass =
-  'flex h-11 shrink-0 items-center rounded-lg px-2 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-foreground'
+  'flex h-11 shrink-0 items-center rounded-md px-2 text-sm font-medium hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground'
 
 export function FinishedExams({ today, subjects, onUndo, onDelete }: FinishedExamsProps) {
   const recentFirst = [...subjects].sort((a, b) => b.examDate.localeCompare(a.examDate))

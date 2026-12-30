@@ -35,8 +35,9 @@ type SubjectCardProps = {
   onDelete: () => void
 }
 
+// 날짜와 시각 칸은 안쪽 달력 버튼에 포커스가 가면 focus-visible이 풀려 focus-within을 쓴다.
 const fieldClass =
-  'w-full rounded-lg border border-border bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground aria-invalid:border-destructive'
+  'w-full rounded-md border border-input bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-foreground aria-invalid:border-destructive'
 
 export function SubjectCard({
   index,
@@ -97,7 +98,7 @@ export function SubjectCard({
   }
 
   return (
-    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-5 rounded-lg border border-border p-4">
+    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-5 rounded-lg border border-border bg-card p-4">
       <div className="-my-1 flex items-center justify-between">
         <h2 id={`${id}-title`} className="text-sm font-semibold text-muted-foreground">
           {cardTitle}
@@ -106,7 +107,7 @@ export function SubjectCard({
           type="button"
           onClick={onDelete}
           aria-label={`${cardTitle} 삭제`}
-          className="-mr-2 flex h-11 items-center rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground"
+          className="-mr-2 flex h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground"
         >
           삭제
         </button>
@@ -207,7 +208,7 @@ export function SubjectCard({
               type="button"
               onClick={() => onChange({ examTime: null })}
               aria-label={`${cardTitle} 시험 시작 시각 지우기`}
-              className="flex h-12 shrink-0 items-center rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground"
+              className="flex h-12 shrink-0 items-center rounded-md px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground"
             >
               지우기
             </button>

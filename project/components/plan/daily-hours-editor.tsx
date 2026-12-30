@@ -50,7 +50,7 @@ export function DailyHoursEditor({
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg bg-muted p-4 pb-2">
+    <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 pb-2">
       <HoursField
         name={field.dailyHours}
         label="하루 최대 공부 가능 시간"

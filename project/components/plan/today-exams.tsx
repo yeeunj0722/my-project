@@ -10,8 +10,8 @@ type TodayExamsProps = {
 
 export function TodayExams({ exams, onFinish, onUndo }: TodayExamsProps) {
   return (
-    <section aria-labelledby="today-exams-title" className="overflow-hidden rounded-lg border border-foreground">
-      <h2 id="today-exams-title" className="bg-foreground px-4 py-2 text-sm font-bold text-background">
+    <section aria-labelledby="today-exams-title" className="overflow-hidden rounded-lg border border-input bg-card">
+      <h2 id="today-exams-title" className="bg-muted px-4 py-2 text-sm font-bold">
         {messages.exam.today}
       </h2>
       <ul className="flex flex-col gap-2 p-3 pl-4">
@@ -29,7 +29,7 @@ export function TodayExams({ exams, onFinish, onUndo }: TodayExamsProps) {
                 type="button"
                 onClick={() => (isDone ? onUndo(subject.id) : onFinish(subject.id))}
                 aria-label={`${subject.name} ${isDone ? '되돌리기' : '시험 끝났어요'}`}
-                className="flex h-11 shrink-0 items-center rounded-lg border border-border px-3 text-sm font-bold hover:bg-muted focus-visible:outline-2 focus-visible:outline-foreground"
+                className="flex h-11 shrink-0 items-center rounded-md border border-input px-3 text-sm font-bold hover:bg-muted focus-visible:outline-2 focus-visible:outline-foreground"
               >
                 {isDone ? '되돌리기' : '시험 끝났어요'}
               </button>

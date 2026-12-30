@@ -153,7 +153,7 @@ function TaskSection({ title, note, muted = false, children }: TaskSectionProps)
       aria-labelledby={id}
       className={cn(
         'overflow-hidden rounded-lg border-border pb-1',
-        muted ? 'border-2 border-dashed text-muted-foreground' : 'border',
+        muted ? 'border-2 border-dashed text-muted-foreground' : 'border bg-card',
       )}
     >
       <div className="flex items-baseline justify-between gap-3 px-4 pt-3 pb-1 text-sm font-semibold">
@@ -182,14 +182,14 @@ function TaskRow({ name, checked, onToggle }: { name: string; checked: boolean; 
         <span
           aria-hidden="true"
           className={cn(
-            'flex size-6 shrink-0 items-center justify-center rounded-md border-2',
-            checked ? 'border-foreground bg-foreground text-background' : 'border-muted-foreground/60',
+            'flex size-6 shrink-0 items-center justify-center rounded-sm border-2',
+            checked ? 'border-foreground bg-foreground text-background' : 'border-input',
           )}
         >
           {checked && <CheckIcon className="size-4" strokeWidth={3} />}
         </span>
         <span
-          className={cn('min-w-0 text-base font-semibold', checked && 'text-muted-foreground line-through opacity-70')}
+          className={cn('min-w-0 text-base font-semibold', checked && 'text-muted-foreground line-through')}
         >
           {`${name} 1시간`}
         </span>

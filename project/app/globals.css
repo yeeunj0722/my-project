@@ -3,20 +3,24 @@
 @import 'shadcn/tailwind.css';
 
 :root {
-  color-scheme: light;
-  --background: #ffffff;
-  --foreground: #17171a;
-  --muted: #f4f4f5;
-  --muted-foreground: #5d5d66;
-  --border: #e4e4e7;
+  /* 값의 기준은 docs/design.md다. 다크 테마 하나만 쓴다. */
+  color-scheme: dark;
+  --background: #0f1629;
+  --card: #18213a;
+  --muted: #243050;
+  --border: #33405f;
+  --input: #7f88a3;
+  --foreground: #f5f5f6;
+  --muted-foreground: #b4b8c8;
   --highlight: #ffe83d;
+  --highlight-pressed: #e6cf1f;
   --highlight-foreground: #17171a;
-  --destructive: #c4202b;
-  --radius: 12px;
+  --destructive: #ff8080;
+  --backdrop: rgb(0 0 0 / 0.7);
+  --radius: 8px;
 
-  --card: var(--background);
   --card-foreground: var(--foreground);
-  --popover: var(--background);
+  --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: var(--highlight);
   --primary-foreground: var(--highlight-foreground);
@@ -24,7 +28,6 @@
   --secondary-foreground: var(--foreground);
   --accent: var(--muted);
   --accent-foreground: var(--foreground);
-  --input: var(--border);
   --ring: var(--foreground);
 }
 
@@ -37,8 +40,10 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-highlight: var(--highlight);
+  --color-highlight-pressed: var(--highlight-pressed);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-destructive: var(--destructive);
+  --color-backdrop: var(--backdrop);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -52,8 +57,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: 8px;
-  --radius-md: 10px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
   --radius-lg: var(--radius);
   --radius-xl: var(--radius);
 }
